@@ -711,11 +711,10 @@
         document.addEventListener('DOMContentLoaded', renderSite);
     </script>
 
- <!-- FIREBASE AUTH (E-MAIL/SENHA) + FIRESTORE (COM FOTOS) -->
+<!-- FIREBASE FIRESTORE (PÚBLICO - SITE DO CLIENTE) -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyCYFvAzwCigzv-fkiopSRb264RXGTUu-6E",
@@ -728,97 +727,52 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const auth = getAuth(app);
     const configRef = doc(db, "clinica", "config");
     const bookingsRef = doc(db, "clinica", "agendamentos");
     const mediaRef = doc(db, "clinica", "media");
 
     let isRemoteUpdate = false;
-    let unsubConfig = null, unsubBookings = null, unsubMedia = null;
     const originalSetItem = localStorage.setItem.bind(localStorage);
 
-    window.fazerLogin = async function() {
-        const email = document.getElementById('adm-user').value.trim();
-        const pass = document.getElementById('adm-pass').value.trim();
-        if (!email || !pass) { toast('Preencha e-mail e senha.', true); return; }
-        try {
-            await signInWithEmailAndPassword(auth, email, pass);
-            toast('Login realizado com sucesso!');
-        } catch (err) {
-            toast('E-mail ou senha incorretos no Firebase.', true);
-            console.error(err);
-        }
-    };
-
-    window.logout = async function() {
-        if (unsubConfig) unsubConfig();
-        if (unsubBookings) unsubBookings();
-        if (unsubMedia) unsubMedia();
-        await signOut(auth);
-        document.getElementById('admin-app').classList.add('hidden');
-        document.getElementById('login-screen').classList.remove('hidden');
-        if (typeof applyVisualStyles === "function") applyVisualStyles();
-    };
-
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('admin-app').classList.remove('hidden');
-            if (typeof loadAll === "function") loadAll();
-            if (window.lucide) lucide.createIcons();
-
-            if (unsubConfig) unsubConfig();
-            if (unsubBookings) unsubBookings();
-            if (unsubMedia) unsubMedia();
-
-            unsubConfig = onSnapshot(configRef, (snap) => {
-                if (snap.exists() && snap.data()?.data) {
-                    isRemoteUpdate = true;
-                    originalSetItem("lane_site_config_v2", JSON.stringify(snap.data().data));
-                    isRemoteUpdate = false;
-                    if (typeof loadAll === "function") loadAll();
-                }
-            });
-
-            unsubBookings = onSnapshot(bookingsRef, (snap) => {
-                if (snap.exists() && Array.isArray(snap.data()?.list)) {
-                    isRemoteUpdate = true;
-                    originalSetItem("lane_agendamentos", JSON.stringify(snap.data().list));
-                    isRemoteUpdate = false;
-                    if (typeof renderAgendamentos === "function") renderAgendamentos();
-                    if (typeof renderCharts === "function") renderCharts();
-                }
-            });
-
-            unsubMedia = onSnapshot(mediaRef, (snap) => {
-                if (snap.exists() && snap.data()?.data) {
-                    isRemoteUpdate = true;
-                    originalSetItem("lane_site_media_v1", JSON.stringify(snap.data().data));
-                    isRemoteUpdate = false;
-                    if (typeof renderMediaCards === "function") renderMediaCards();
-                }
-            });
-        } else {
-            document.getElementById('admin-app').classList.add('hidden');
-            document.getElementById('login-screen').classList.remove('hidden');
+    // 1. Escuta mudanças de CONFIG em tempo real (sem exigir login)
+    onSnapshot(configRef, (snap) => {
+        if (snap.exists() && snap.data()?.data) {
+            isRemoteUpdate = true;
+            originalSetItem("lane_site_config_v2", JSON.stringify(snap.data().data));
+            isRemoteUpdate = false;
+            if (typeof renderSite === "function") renderSite();
         }
     });
 
+    // 2. Escuta mudanças de FOTOS/LOGO em tempo real (sem exigir login)
+    onSnapshot(mediaRef, (snap) => {
+        if (snap.exists() && snap.data()?.data) {
+            isRemoteUpdate = true;
+            originalSetItem("lane_site_media_v1", JSON.stringify(snap.data().data));
+            isRemoteUpdate = false;
+            if (typeof renderSite === "function") renderSite();
+        }
+    });
+
+    // 3. Mantém a lista de agendamentos atualizada localmente para não sobrescrever os antigos
+    onSnapshot(bookingsRef, (snap) => {
+        if (snap.exists() && Array.isArray(snap.data()?.list)) {
+            isRemoteUpdate = true;
+            originalSetItem("lane_agendamentos", JSON.stringify(snap.data().list));
+            isRemoteUpdate = false;
+        }
+    });
+
+    // 4. Permite que o cliente envie agendamento e avaliação para o Firebase
     localStorage.setItem = function(key, value) {
         originalSetItem(key, value);
-        if (isRemoteUpdate || !auth.currentUser) return;
+        if (isRemoteUpdate) return;
 
         if (key === "lane_site_config_v2") {
             setDoc(configRef, { data: JSON.parse(value) }, { merge: true }).catch(console.error);
         }
         if (key === "lane_agendamentos") {
             setDoc(bookingsRef, { list: JSON.parse(value) }).catch(console.error);
-        }
-        if (key === "lane_site_media_v1") {
-            setDoc(mediaRef, { data: JSON.parse(value) }).catch((e) => {
-                toast('Foto muito pesada para o banco (limite de 1 MB). Use um link externo.', true);
-                console.error(e);
-            });
         }
     };
 </script>
