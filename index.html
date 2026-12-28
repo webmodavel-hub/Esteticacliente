@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lane Alves Estética e Massoterapia • Aracaju</title>
+    <meta name="description" content="Massagem relaxante, modeladora, drenagem linfática e limpeza de pele em Aruana, Aracaju - SE.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #C77C84;
+            --gold: #C6A467;
+            --bg-sand: #FAF5EE;
+            --card-bg: #FFFFFF;
+            --dark-text: #2C2122;
+            --muted-text: #7A6768;
+            --border-soft: #E9DDD0;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-sand);
+            color: var(--dark-text);
+        }
+
+        .boutique-bg {
+            background-color: var(--bg-sand);
+            background-image:
+                radial-gradient(circle at 8% 12%, rgba(199, 124, 132, 0.10) 0%, transparent 32%),
+                radial-gradient(circle at 92% 24%, rgba(198, 164, 103, 0.12) 0%, transparent 36%),
+                radial-gradient(circle at 18% 78%, rgba(198, 164, 103, 0.09) 0%, transparent 34%),
+                radial-gradient(circle at 86% 85%, rgba(199, 124, 132, 0.09) 0%, transparent 35%),
+                radial-gradient(rgba(198, 164, 103, 0.14) 1px, transparent 1px);
+            background-size: auto, auto, auto, auto, 28px 28px;
+        }
+
+        .serif { font-family: 'Cormorant Garamond', serif; }
+
+        .btn-rose {
+            background: linear-gradient(135deg, var(--accent) 0%, #B4656E 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px -8px rgba(199, 124, 132, 0.55);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn-rose:hover { transform: translateY(-1px); opacity: 0.95; }
+
+        .btn-outline-gold {
+            border: 1px solid var(--gold);
+            color: var(--dark-text);
+            background: rgba(255, 255, 255, 0.72);
+            transition: all 0.2s ease;
+        }
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: #FFFFFF;
+        }
+
+        .boutique-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 14px 36px -18px rgba(44, 33, 34, 0.14);
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(198, 164, 103, 0.65), transparent);
+        }
+
+        .logo-frame {
+            width: 46px;
+            height: 46px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(198, 164, 103, 0.6);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            flex-shrink: 0;
+        }
+        .logo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body class="boutique-bg min-h-screen flex flex-col">
+
+    <!-- TELA DE MANUTENÇÃO -->
+    <div id="maintenance-screen" class="hidden fixed inset-0 z-[100] boutique-bg flex items-center justify-center p-6 text-center">
+        <div class="boutique-card rounded-[2rem] p-8 sm:p-10 max-w-md w-full space-y-5">
+            <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center border border-[#C6A467] text-[#C77C84]">
+                <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+            <h1 id="mnt-brand" class="serif text-4xl font-bold">Lane Alves</h1>
+            <p id="mnt-msg" class="text-sm text-[#7A6768]">Estamos em manutenção rápida. Agende seu horário pelo WhatsApp!</p>
+            <a id="mnt-wa" href="#" target="_blank" class="btn-rose inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold w-full">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Falar no WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- FAIXA DE AVISO SUPERIOR -->
+    <div id="promo-bar" class="bg-[#2C2122] text-[#F7ECE3] text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide border-b border-[#C6A467]/40">
+        <span id="promo-text">Aruana, Aracaju - SE • Atendimento com hora marcada</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-[#FAF5EE]/90 backdrop-blur-md border-b border-[#E9DDD0]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center gap-3 min-w-0">
+                <div class="logo-frame" id="header-logo-frame">
+                    <span id="header-logo-fallback" class="serif font-bold text-lg text-[#C77C84]">LA</span>
+                </div>
+                <div class="min-w-0">
+                    <span id="header-brand-name" class="serif font-bold text-2xl sm:text-[26px] leading-none block truncate">Lane Alves</span>
+                    <span id="header-brand-sub" class="text-[10px] uppercase tracking-[0.22em] text-[#7A6768] block mt-0.5 truncate">Estética e Massoterapia</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-[#5E4E4F]">
+                <a href="#procedimentos" class="hover:text-[#C77C84] transition-colors">Procedimentos</a>
+                <a href="#sobre" class="hover:text-[#C77C84] transition-colors">Sobre</a>
+                <a href="#depoimentos" class="hover:text-[#C77C84] transition-colors">Avaliações</a>
+                <a href="#faq" class="hover:text-[#C77C84] transition-colors">Dúvidas</a>
+                <a href="#agendar" class="btn-rose px-5 py-2.5 rounded-full text-[11px] font-bold tracking-widest">Agendar</a>
+            </nav>
+
+            <a href="#agendar" class="md:hidden btn-rose px-4 py-2 rounded-full text-xs font-semibold shrink-0">Agendar</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#C6A467]/50 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9E7B41]">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span id="hero-hours">Seg–Sex 09h às 19h • Sáb 09h às 13h</span>
+                </div>
+
+                <h1 class="serif font-bold text-5xl sm:text-6xl leading-[1.05] text-[#2C2122]">
+                    Cuidado que <em class="text-[#C77C84] font-semibold">acolhe</em> e realça sua beleza natural
+                </h1>
+
+                <p id="hero-desc" class="text-sm sm:text-base text-[#7A6768] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Protocolos personalizados de massoterapia e estética facial e corporal em Aruana — pensados para aliviar tensões, renovar sua pele e valorizar sua autoestima.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="#agendar" class="btn-rose w-full sm:w-auto px-8 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-heart" class="w-4 h-4"></i> Agendar Meu Horário
+                    </a>
+                    <a href="#procedimentos" class="btn-outline-gold w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2">
+                        Ver Procedimentos
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 relative">
+                <div class="absolute -inset-3 rounded-[2.5rem] border border-[#C6A467]/45 pointer-events-none hidden sm:block"></div>
+                <div class="boutique-card rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] relative">
+                    <img id="hero-photo" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Lane Alves Estética" class="w-full h-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2C2122]/70 via-[#2C2122]/20 to-transparent p-6 text-white">
+                        <p class="serif text-2xl font-semibold">Experiência de Spa Boutique</p>
+                        <p class="text-xs text-white/85">Atendimento individualizado e ambiente acolhedor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-5xl mx-auto px-6"><div class="gold-line"></div></div>
+
+    <!-- PROCEDIMENTOS -->
+    <section id="procedimentos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Menu de Experiências</span>
+            <h2 class="serif font-bold text-4xl sm:text-5xl text-[#2C2122]">Nossos Procedimentos</h2>
+            <p class="text-sm text-[#7A6768]">Escolha o cuidado ideal para o seu corpo e sua pele.</p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="boutique-card rounded-[2rem] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+                <div class="rounded-[1.5rem] overflow-hidden aspect-[4/4] border border-[#E9DDD0]">
+                    <img id="about-photo" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Sobre Lane Alves" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+                <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Sobre Nós</span>
+                <h2 id="about-title" class="serif font-bold text-4xl text-[#2C2122]">Lane Alves Estética</h2>
+                <p id="about-text" class="text-sm sm:text-base text-[#7A6768] leading-relaxed">
+                    À frente da Lane Alves Estética e Massoterapia, cada atendimento é conduzido com escuta atenta, planejamento individualizado e foco em resultados que respeitam o ritmo do seu corpo e da sua pele.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-3 text-xs">
+                    <div class="p-4 rounded-2xl bg-[#FAF5EE] border border-[#E9DDD0]">
+                        <strong class="block text-[#2C2122] font-bold mb-1">Atendimento Exclusivo</strong>
+                        <span class="text-[#7A6768]">Hora marcada e foco total em você.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#FAF5EE] border border-[#E9DDD0]">
+                        <strong class="block text-[#2C2122] font-bold mb-1">Protocolo Seguro</strong>
+                        <span class="text-[#7A6768]">Pré-avaliação antes de cada sessão.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS + FORMULÁRIO DE OPINIÃO DA CLIENTE -->
+    <section id="depoimentos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+        <div class="text-center space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Carinho de Quem Já Veio</span>
+            <h2 class="serif font-bold text-4xl text-[#2C2122]">Avaliações das Clientes</h2>
+        </div>
+
+        <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <div class="text-center pt-2">
+            <button type="button" onclick="toggleReviewForm()" class="btn-outline-gold px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 cursor-pointer">
+                <i data-lucide="pen-line" class="w-3.5 h-3.5"></i> Deixar minha avaliação
+            </button>
+        </div>
+
+        <div id="review-form-card" class="hidden max-w-2xl mx-auto boutique-card rounded-[1.75rem] p-6 sm:p-8 space-y-4">
+            <div class="text-center space-y-1">
+                <h3 class="serif font-bold text-3xl text-[#2C2122]">Conte como foi sua experiência</h3>
+                <p class="text-xs text-[#7A6768]">Sua opinião é muito importante para nós e aparece logo acima.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); enviarAvaliacao();" class="space-y-4 text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Seu Nome e Bairro *</label>
+                        <input type="text" id="rev-author" required placeholder="Ex: Ana P., Aruana" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Sua Nota *</label>
+                        <select id="rev-rating" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                            <option value="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
+                            <option value="4">⭐⭐⭐⭐ (4 - Muito boa)</option>
+                            <option value="3">⭐⭐⭐ (3 - Boa)</option>
+                            <option value="2">⭐⭐ (2 - Regular)</option>
+                            <option value="1">⭐ (1 - Precisa melhorar)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="font-semibold block mb-1 text-[#5E4E4F]">Sua Opinião *</label>
+                    <textarea id="rev-text" rows="3" required placeholder="Conte o que você mais gostou no atendimento..." class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]"></textarea>
+                </div>
+                <div class="flex flex-wrap justify-end gap-2">
+                    <button type="button" onclick="toggleReviewForm()" class="px-5 py-2.5 rounded-full bg-[#FAF5EE] border border-[#E9DDD0] text-xs font-semibold cursor-pointer">Cancelar</button>
+                    <button type="submit" class="btn-rose px-6 py-2.5 rounded-full text-xs font-bold cursor-pointer">Publicar Avaliação</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section id="agendar" class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+        <div class="boutique-card rounded-[2rem] p-6 sm:p-10 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Reserve seu Momento</span>
+                <h2 class="serif font-bold text-4xl text-[#2C2122]">Agendamento Online</h2>
+                <p class="text-xs sm:text-sm text-[#7A6768]">Preencha os dados abaixo e confirme direto no nosso WhatsApp.</p>
+            </div>
+
+            <form id="booking-form" onsubmit="event.preventDefault(); enviarAgendamento();" class="space-y-4 text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Seu Nome *</label>
+                        <input type="text" id="ag-nome" required placeholder="Ex: Maria Clara" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">WhatsApp *</label>
+                        <input type="tel" id="ag-tel" required placeholder="(79) 99999-9999" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                </div>
+
+                <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-2">
+                    <span class="font-semibold block text-[#5E4E4F]">É a sua primeira vez na clínica? *</span>
+                    <div class="flex flex-wrap gap-4 text-xs sm:text-sm">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="ag-primeira-vez" value="Sim, é minha primeira vez" checked class="accent-[#C77C84]">
+                            <span>Sim, é minha primeira vez</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="ag-primeira-vez" value="Não, já sou cliente" class="accent-[#C77C84]">
+                            <span>Não, já sou cliente</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Procedimento *</label>
+                        <select id="ag-servico" required class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]"></select>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Forma de Pagamento *</label>
+                        <select id="ag-pag" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                            <option value="Pix">Pix</option>
+                            <option value="Cartão de Crédito">Cartão de Crédito</option>
+                            <option value="Cartão de Débito">Cartão de Débito</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Dia Preferido</label>
+                        <input type="date" id="ag-dia" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Turno</label>
+                        <select id="ag-turno" onchange="renderHorarios()" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                            <option value="Manhã">Manhã</option>
+                            <option value="Tarde">Tarde</option>
+                            <option value="Sábado">Sábado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Horário</label>
+                        <select id="ag-horario" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#E9DDD0]">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Objetivo principal</label>
+                        <input type="text" id="ag-objetivo" placeholder="Ex: relaxar, reduzir inchaço..." class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Alguma alergia?</label>
+                        <select id="ag-alergia" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5">
+                            <option value="Não">Não</option>
+                            <option value="Sim">Sim (informar no WhatsApp)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Gestante / Pós-operatório?</label>
+                        <select id="ag-gestante" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5">
+                            <option value="Não">Não</option>
+                            <option value="Sim">Sim</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="cancel-policy-view" class="text-[11px] text-[#7A6768] text-center pt-1"></p>
+
+                <button type="submit" class="btn-rose w-full py-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Confirmar Agendamento no WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+        <div class="text-center space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Tire suas Dúvidas</span>
+            <h2 class="serif font-bold text-3xl sm:text-4xl text-[#2C2122]">Perguntas Frequentes</h2>
+        </div>
+        <div id="faq-list" class="space-y-3"></div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="mt-auto bg-[#2C2122] text-[#F7ECE3] border-t border-[#C6A467]/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="logo-frame" id="footer-logo-frame">
+                        <span id="footer-logo-fallback" class="serif font-bold text-lg text-[#C77C84]">LA</span>
+                    </div>
+                    <div>
+                        <p id="footer-brand-name" class="serif text-2xl font-bold leading-none">Lane Alves</p>
+                        <p id="footer-brand-sub" class="text-[10px] uppercase tracking-[0.2em] text-[#C6A467] mt-0.5">Estética e Massoterapia</p>
+                    </div>
+                </div>
+                <p id="footer-address" class="text-white/75 leading-relaxed">Rua Cantor Ismar Barreto Doria, nº 154 — Aruana, Aracaju - SE</p>
+            </div>
+
+            <div class="space-y-2.5">
+                <h4 class="font-bold uppercase tracking-widest text-[#C6A467]">Contato & Localização</h4>
+                <p><strong>WhatsApp:</strong> <span id="footer-wa-text">(79) 98845-0258</span></p>
+                <p><strong>Pix:</strong> <span id="footer-pix">A enviar no WhatsApp</span></p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <a id="footer-ig" href="#" target="_blank" class="hidden px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#C77C84] transition-colors inline-flex items-center gap-1.5">
+                        <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+                    </a>
+                    <a id="footer-maps" href="#" target="_blank" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#C6A467] transition-colors inline-flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Como Chegar
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <h4 class="font-bold uppercase tracking-widest text-[#C6A467]">Horário de Atendimento</h4>
+                <p id="footer-hours" class="text-white/80">Seg–Sex 09h às 19h • Sáb 09h às 13h</p>
+                <p class="text-white/50 pt-4">© 2026 Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a id="wa-float-btn" href="#" target="_blank" aria-label="Falar no WhatsApp"
+       class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <script>
+        const CONFIG_KEY = "lane_site_config_v2";
+        const MEDIA_KEY  = "lane_site_media_v1";
+
+        const defaultConfig = {
+            brandName: "Lane Alves",
+            brandSub: "Estética e Massoterapia",
+            whatsapp: "5579988450258",
+            pixKey: "A enviar no WhatsApp",
+            promoBanner: "Aruana, Aracaju - SE • Atendimento com hora marcada",
+            instagram: "",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Cantor+Ismar+Barreto+Doria+154+Aruana+Aracaju+SE",
+            accentColor: "#C77C84",
+            clientBg: "#FAF5EE",
+            clientCard: "#FFFFFF",
+            clientDark: "#2C2122",
+            showPromo: true,
+            showWaFloat: true,
+            maintenanceMode: false,
+            maintenanceMsg: "Estamos em manutenção rápida. Agende pelo WhatsApp!",
+            waDefaultMsg: "Olá! Gostaria de agendar um horário.",
+            cancelPolicy: "Solicitamos aviso com no mínimo 12h de antecedência para cancelamentos ou reagendamentos.",
+            seoTitle: "Lane Alves Estética e Massoterapia • Aracaju",
+            seoDesc: "Massagem relaxante, modeladora, drenagem linfática e limpeza de pele em Aruana, Aracaju - SE.",
+            address: "Rua Cantor Ismar Barreto Doria, nº 154 — Aruana, Aracaju - SE • CEP 49000-504",
+            hoursShort: "Seg–Sex 09h às 19h • Sáb 09h às 13h",
+            heroDesc: "Protocolos personalizados de massoterapia e estética facial e corporal em Aruana — pensados para aliviar tensões, renovar sua pele e valorizar sua autoestima.",
+            aboutText: "À frente da Lane Alves Estética e Massoterapia, cada atendimento é conduzido com escuta atenta, planejamento individualizado e foco em resultados que respeitam o ritmo do seu corpo e da sua pele.",
+            services: [
+                { id: 'relaxante', category: 'Corporal', title: 'Massagem Relaxante', duration: '60 min', price: '', badge: 'Mais Pedida', active: true, benefits: 'Alívio de estresse, melhora do sono e relaxamento muscular.', contra: 'Febre aguda ou inflamações recentes.', desc: 'Movimentos suaves e profundos que aliviam tensões musculares, estresse e promovem descanso imediato.', photoKey: 'relaxante', defaultPhoto: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80' },
+                { id: 'modeladora', category: 'Corporal', title: 'Massagem Modeladora', duration: '60 min', price: '', badge: '', active: true, benefits: 'Auxilia no contorno corporal e na circulação local.', contra: 'Gestantes (sem liberação médica) e varizes graves.', desc: 'Manobras firmes e ritmadas para auxiliar na redução de medidas, contorno corporal e melhora da celulite.', photoKey: 'modeladora', defaultPhoto: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=80' },
+                { id: 'drenagem', category: 'Corporal', title: 'Drenagem Linfática', duration: '60 min', price: '', badge: '', active: true, benefits: 'Redução de inchaço e retenção de líquidos.', contra: 'Infecções agudas ou trombose.', desc: 'Técnica delicada que reduz o inchaço, elimina retenção de líquidos e traz sensação de corpo mais leve.', photoKey: 'drenagem', defaultPhoto: 'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=700&q=80' },
+                { id: 'limpeza', category: 'Facial', title: 'Limpeza de Pele', duration: '60–90 min', price: '', badge: 'Destaque', active: true, benefits: 'Desobstrução de poros, renovação e viço facial.', contra: 'Pele queimada de sol ou lesões ativas.', desc: 'Protocolo completo para remoção de cravos e impurezas, controle de oleosidade e renovação do viço facial.', photoKey: 'limpeza', defaultPhoto: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80' }
+            ],
+            testimonials: [
+                { author: 'Camila R., Aruana', text: 'A massagem relaxante da Lane é maravilhosa! Ambiente super calmo e saí renovada.', rating: 5 },
+                { author: 'Beatriz M., Aracaju', text: 'Fiz drenagem linfática e senti diferença logo na primeira sessão. Atendimento muito cuidadoso.', rating: 5 }
+            ],
+            faqs: [
+                { q: 'Preciso passar por pré-avaliação antes?', a: 'Sim! Ela é rápida e garante que o atendimento seja 100% seguro e adequado ao seu objetivo.' },
+                { q: 'Quais formas de pagamento aceitam?', a: 'Aceitamos Pix, Cartão de Crédito e Cartão de Débito.' }
+            ],
+            schedule: {
+                'Manhã':  ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30'],
+                'Tarde':  ['13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30'],
+                'Sábado': ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30']
+            }
+        };
+
+        let cfg = JSON.parse(JSON.stringify(defaultConfig));
+        let media = {};
+
+        function applyLogoUnique(frameId, fallbackId, src) {
+            const frame = document.getElementById(frameId);
+            const fallback = document.getElementById(fallbackId);
+            if (!frame) return;
+            frame.style.backgroundImage = 'none';
+            const oldImg = frame.querySelector('img');
+            if (oldImg) oldImg.remove();
+
+            if (src) {
+                if (fallback) fallback.style.display = 'none';
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = cfg.brandName || 'Logo';
+                img.onerror = () => {
+                    img.remove();
+                    if (fallback) fallback.style.display = 'block';
+                };
+                frame.appendChild(img);
+            } else {
+                if (fallback) fallback.style.display = 'block';
+            }
+        }
+
+        function renderStars(count) {
+            const n = Math.min(5, Math.max(1, Number(count) || 5));
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += `<i data-lucide="star" class="w-4 h-4 ${i <= n ? 'fill-current text-[#C6A467]' : 'text-[#E9DDD0]'}"></i>`;
+            }
+            return html;
+        }
+
+        function renderTestimonials() {
+            const list = cfg.testimonials || defaultConfig.testimonials;
+            document.getElementById('testimonials-grid').innerHTML = list.map(t => `
+                <div class="boutique-card rounded-3xl p-6 space-y-3">
+                    <div class="flex gap-1">${renderStars(t.rating || 5)}</div>
+                    <p class="serif italic text-xl text-[#2C2122] leading-snug">“${t.text}”</p>
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-[#7A6768]">— ${t.author}</p>
+                </div>`).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleReviewForm() {
+            document.getElementById('review-form-card').classList.toggle('hidden');
+        }
+
+        function enviarAvaliacao() {
+            const author = document.getElementById('rev-author').value.trim();
+            const rating = Number(document.getElementById('rev-rating').value) || 5;
+            const text = document.getElementById('rev-text').value.trim();
+            if (!author || !text) return;
+
+            if (!Array.isArray(cfg.testimonials)) cfg.testimonials = [];
+            cfg.testimonials.unshift({ author, text, rating });
+            localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+
+            document.getElementById('rev-author').value = '';
+            document.getElementById('rev-text').value = '';
+            document.getElementById('rev-rating').value = '5';
+            document.getElementById('review-form-card').classList.add('hidden');
+            renderTestimonials();
+            alert('Obrigada! Sua avaliação foi publicada com sucesso.');
+        }
+
+        function renderSite() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
+                if (saved) cfg = { ...defaultConfig, ...saved };
+            } catch (e) {}
+            try {
+                media = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}');
+            } catch (e) { media = {}; }
+
+            if (cfg.accentColor) document.documentElement.style.setProperty('--accent', cfg.accentColor);
+            if (cfg.clientBg) document.documentElement.style.setProperty('--bg-sand', cfg.clientBg);
+            if (cfg.clientCard) document.documentElement.style.setProperty('--card-bg', cfg.clientCard);
+            if (cfg.clientDark) document.documentElement.style.setProperty('--dark-text', cfg.clientDark);
+
+            if (cfg.seoTitle) document.title = cfg.seoTitle;
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc && cfg.seoDesc) metaDesc.setAttribute('content', cfg.seoDesc);
+
+            const waClean = String(cfg.whatsapp || '5579988450258').replace(/\D/g, '');
+            const waDefaultUrl = `https://api.whatsapp.com/send?phone=${waClean}&text=${encodeURIComponent(cfg.waDefaultMsg || 'Olá! Gostaria de agendar um horário.')}`;
+            if (cfg.maintenanceMode) {
+                document.getElementById('mnt-brand').textContent = cfg.brandName || 'Lane Alves';
+                document.getElementById('mnt-msg').textContent = cfg.maintenanceMsg || 'Voltamos em breve!';
+                document.getElementById('mnt-wa').href = waDefaultUrl;
+                document.getElementById('maintenance-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('maintenance-screen').classList.add('hidden');
+            }
+
+            const promoBar = document.getElementById('promo-bar');
+            if (cfg.showPromo === false || !cfg.promoBanner) {
+                promoBar.classList.add('hidden');
+            } else {
+                promoBar.classList.remove('hidden');
+                document.getElementById('promo-text').textContent = cfg.promoBanner;
+            }
+
+            const initials = (cfg.brandName || 'LA').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+            document.getElementById('header-logo-fallback').textContent = initials;
+            document.getElementById('footer-logo-fallback').textContent = initials;
+            document.getElementById('header-brand-name').textContent = cfg.brandName || 'Lane Alves';
+            document.getElementById('header-brand-sub').textContent = cfg.brandSub || 'Estética e Massoterapia';
+            document.getElementById('footer-brand-name').textContent = cfg.brandName || 'Lane Alves';
+            document.getElementById('footer-brand-sub').textContent = cfg.brandSub || 'Estética e Massoterapia';
+            document.getElementById('about-title').textContent = cfg.brandName || 'Lane Alves Estética';
+            document.getElementById('hero-hours').textContent = cfg.hoursShort || 'Seg–Sex 09h às 19h • Sáb 09h às 13h';
+            document.getElementById('hero-desc').textContent = cfg.heroDesc || defaultConfig.heroDesc;
+            document.getElementById('about-text').textContent = cfg.aboutText || defaultConfig.aboutText;
+            document.getElementById('footer-address').textContent = cfg.address || defaultConfig.address;
+            document.getElementById('footer-hours').textContent = cfg.hoursShort || defaultConfig.hoursShort;
+            document.getElementById('footer-pix').textContent = cfg.pixKey || 'A enviar no WhatsApp';
+            document.getElementById('footer-wa-text').textContent = waClean;
+            document.getElementById('footer-maps').href = cfg.mapsUrl || '#';
+            document.getElementById('cancel-policy-view').textContent = cfg.cancelPolicy || '';
+
+            const igBtn = document.getElementById('footer-ig');
+            if (cfg.instagram && cfg.instagram.trim()) {
+                const igVal = cfg.instagram.trim();
+                igBtn.href = igVal.startsWith('http') ? igVal : `https://instagram.com/${igVal.replace('@', '')}`;
+                igBtn.classList.remove('hidden');
+            } else {
+                igBtn.classList.add('hidden');
+            }
+
+            const waFloat = document.getElementById('wa-float-btn');
+            waFloat.href = waDefaultUrl;
+            waFloat.classList.toggle('hidden', cfg.showWaFloat === false);
+
+            applyLogoUnique('header-logo-frame', 'header-logo-fallback', media.logo || '');
+            applyLogoUnique('footer-logo-frame', 'footer-logo-fallback', media.logo || '');
+            if (media.hero) document.getElementById('hero-photo').src = media.hero;
+            if (media.about) document.getElementById('about-photo').src = media.about;
+
+            const activeServices = (cfg.services || defaultConfig.services).filter(s => s.active !== false);
+            document.getElementById('services-grid').innerHTML = activeServices.map(s => {
+                const photo = media[s.photoKey] || s.defaultPhoto;
+                return `
+                <article class="boutique-card rounded-[1.75rem] overflow-hidden flex flex-col">
+                    <div class="relative aspect-[16/10] bg-[#EFE6DA] overflow-hidden">
+                        <img src="${photo}" alt="${s.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-white/90 text-[#2C2122] text-[10px] font-bold uppercase tracking-wider">${s.category || 'Estética'}</span>
+                            ${s.badge ? `<span class="px-3 py-1 rounded-full bg-[#C6A467] text-white text-[10px] font-bold uppercase tracking-wider">${s.badge}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="serif font-bold text-2xl sm:text-3xl leading-tight">${s.title}</h3>
+                            ${s.price ? `<span class="text-sm font-bold text-[#C77C84] shrink-0">${s.price}</span>` : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#7A6768] leading-relaxed">${s.desc || ''}</p>
+                        ${s.benefits ? `<p class="text-[11px] text-[#5E4E4F]"><strong>Benefícios:</strong> ${s.benefits}</p>` : ''}
+                        ${s.contra ? `<p class="text-[11px] text-[#8E6A6E]"><strong>Cuidados:</strong> ${s.contra}</p>` : ''}
+                        <div class="mt-auto pt-3 border-t border-[#E9DDD0] flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-[#7A6768] inline-flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#C6A467]"></i> ${s.duration || '60 min'}
+                            </span>
+                            <button onclick="selecionarServico('${s.title.replace(/'/g, "\\'")}')" class="btn-outline-gold px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                                Agendar
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            document.getElementById('ag-servico').innerHTML = activeServices.map(s => `<option value="${s.title}">${s.title}${s.price ? ' — ' + s.price : ''}</option>`).join('');
+
+            renderTestimonials();
+
+            document.getElementById('faq-list').innerHTML = (cfg.faqs || defaultConfig.faqs).map(f => `
+                <details class="boutique-card rounded-2xl p-5 group">
+                    <summary class="font-bold text-sm cursor-pointer flex items-center justify-between gap-2 list-none">
+                        <span>${f.q}</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-[#C6A467] group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-[#7A6768] mt-3 leading-relaxed">${f.a}</p>
+                </details>`).join('');
+
+            renderHorarios();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderHorarios() {
+            const turno = document.getElementById('ag-turno').value || 'Manhã';
+            const lista = (cfg.schedule && cfg.schedule[turno]) || defaultConfig.schedule[turno] || ['09:00', '10:00'];
+            document.getElementById('ag-horario').innerHTML = lista.map(h => `<option value="${h}">${h}</option>`).join('');
+        }
+
+        function selecionarServico(nome) {
+            const sel = document.getElementById('ag-servico');
+            sel.value = nome;
+            document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function enviarAgendamento() {
+            const primeiraVezInput = document.querySelector('input[name="ag-primeira-vez"]:checked');
+            const item = {
+                id: Date.now().toString(),
+                nome: document.getElementById('ag-nome').value.trim(),
+                telefone: document.getElementById('ag-tel').value.trim(),
+                primeiraVez: primeiraVezInput ? primeiraVezInput.value : 'Não informado',
+                servicos: document.getElementById('ag-servico').value,
+                pagamento: document.getElementById('ag-pag').value,
+                dia: document.getElementById('ag-dia').value || 'A combinar',
+                turno: document.getElementById('ag-turno').value,
+                horario: document.getElementById('ag-horario').value,
+                objetivo: document.getElementById('ag-objetivo').value.trim() || 'Não informado',
+                alergia: document.getElementById('ag-alergia').value,
+                gestante: document.getElementById('ag-gestante').value,
+                status: 'Novo Agendamento',
+                criadoEm: new Date().toLocaleString('pt-BR')
+            };
+
+            const list = JSON.parse(localStorage.getItem('lane_agendamentos') || '[]');
+            list.unshift(item);
+            localStorage.setItem('lane_agendamentos', JSON.stringify(list));
+
+            const waClean = String(cfg.whatsapp || '5579988450258').replace(/\D/g, '');
+            const msg = `Olá! Gostaria de confirmar meu agendamento na *${cfg.brandName}*:\n\n` +
+                `*Nome:* ${item.nome}\n` +
+                `*WhatsApp:* ${item.telefone}\n` +
+                `*Primeira vez?:* ${item.primeiraVez}\n` +
+                `*Procedimento:* ${item.servicos}\n` +
+                `*Dia:* ${item.dia} • ${item.turno} (${item.horario})\n` +
+                `*Pagamento:* ${item.pagamento}\n` +
+                `*Objetivo:* ${item.objetivo}\n` +
+                `*Alergia:* ${item.alergia} | *Gestante/Pós:* ${item.gestante}`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${waClean}&text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderSite);
+    </script>
+
+ <!-- FIREBASE AUTH (E-MAIL/SENHA) + FIRESTORE (COM FOTOS) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCYFvAzwCigzv-fkiopSRb264RXGTUu-6E",
+        authDomain: "lane-alves-estetica-c0c33.firebaseapp.com",
+        projectId: "lane-alves-estetica-c0c33",
+        storageBucket: "lane-alves-estetica-c0c33.firebasestorage.app",
+        messagingSenderId: "538611469923",
+        appId: "1:538611469923:web:1246c9d5d78f721579b256"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const configRef = doc(db, "clinica", "config");
+    const bookingsRef = doc(db, "clinica", "agendamentos");
+    const mediaRef = doc(db, "clinica", "media");
+
+    let isRemoteUpdate = false;
+    let unsubConfig = null, unsubBookings = null, unsubMedia = null;
+    const originalSetItem = localStorage.setItem.bind(localStorage);
+
+    window.fazerLogin = async function() {
+        const email = document.getElementById('adm-user').value.trim();
+        const pass = document.getElementById('adm-pass').value.trim();
+        if (!email || !pass) { toast('Preencha e-mail e senha.', true); return; }
+        try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            toast('Login realizado com sucesso!');
+        } catch (err) {
+            toast('E-mail ou senha incorretos no Firebase.', true);
+            console.error(err);
+        }
+    };
+
+    window.logout = async function() {
+        if (unsubConfig) unsubConfig();
+        if (unsubBookings) unsubBookings();
+        if (unsubMedia) unsubMedia();
+        await signOut(auth);
+        document.getElementById('admin-app').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        if (typeof applyVisualStyles === "function") applyVisualStyles();
+    };
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-app').classList.remove('hidden');
+            if (typeof loadAll === "function") loadAll();
+            if (window.lucide) lucide.createIcons();
+
+            if (unsubConfig) unsubConfig();
+            if (unsubBookings) unsubBookings();
+            if (unsubMedia) unsubMedia();
+
+            unsubConfig = onSnapshot(configRef, (snap) => {
+                if (snap.exists() && snap.data()?.data) {
+                    isRemoteUpdate = true;
+                    originalSetItem("lane_site_config_v2", JSON.stringify(snap.data().data));
+                    isRemoteUpdate = false;
+                    if (typeof loadAll === "function") loadAll();
+                }
+            });
+
+            unsubBookings = onSnapshot(bookingsRef, (snap) => {
+                if (snap.exists() && Array.isArray(snap.data()?.list)) {
+                    isRemoteUpdate = true;
+                    originalSetItem("lane_agendamentos", JSON.stringify(snap.data().list));
+                    isRemoteUpdate = false;
+                    if (typeof renderAgendamentos === "function") renderAgendamentos();
+                    if (typeof renderCharts === "function") renderCharts();
+                }
+            });
+
+            unsubMedia = onSnapshot(mediaRef, (snap) => {
+                if (snap.exists() && snap.data()?.data) {
+                    isRemoteUpdate = true;
+                    originalSetItem("lane_site_media_v1", JSON.stringify(snap.data().data));
+                    isRemoteUpdate = false;
+                    if (typeof renderMediaCards === "function") renderMediaCards();
+                }
+            });
+        } else {
+            document.getElementById('admin-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+    });
+
+    localStorage.setItem = function(key, value) {
+        originalSetItem(key, value);
+        if (isRemoteUpdate || !auth.currentUser) return;
+
+        if (key === "lane_site_config_v2") {
+            setDoc(configRef, { data: JSON.parse(value) }, { merge: true }).catch(console.error);
+        }
+        if (key === "lane_agendamentos") {
+            setDoc(bookingsRef, { list: JSON.parse(value) }).catch(console.error);
+        }
+        if (key === "lane_site_media_v1") {
+            setDoc(mediaRef, { data: JSON.parse(value) }).catch((e) => {
+                toast('Foto muito pesada para o banco (limite de 1 MB). Use um link externo.', true);
+                console.error(e);
+            });
+        }
+    };
+</script>
+</body>
+</html>
